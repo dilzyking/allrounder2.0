@@ -1,139 +1,563 @@
- 
-<!DOCTYPE html>  
-<html>  
-<head>  
-  <meta charset="UTF-8">  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
-  <title>FIFA WORLD CUP 2026</title>     
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.7.11/shaka-player.ui.min.js" crossorigin="anonymous"></script>  
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.7.11/controls.min.css" crossorigin="anonymous">  
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-FMP9REY96D"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a0a10">
+<title>Live Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<style>
+:root{--red:#ef4444;--accent:#8b5cf6;--accent2:#b794f6;--glow:rgba(139,92,246,.28)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;height:100dvh;overflow:hidden;background:#000;color:#f5f3fb;font-family:'Poppins',sans-serif}
+body{display:flex;align-items:center;justify-content:center}
 
-  gtag('config', 'G-FMP9REY96D');
-</script>
-  <style>  
-   * { margin: 0; padding: 0; box-sizing: border-box; }  
-    html, body {  
-      background: #000;  
-      height: 100vh;  
-      width: 100vw;  
-      overflow: hidden;  
-      font-family: system-ui, -apple-system, sans-serif;  
-    }  
-    .shaka-video-container {  
-      position: absolute;  
-      inset: 0;  
-      width: 100%;  
-      height: 100%;  
-    }  
-    video {  
-      width: 100%;  
-      height: 100%;  
-      background: #000;  
-      object-fit: contain;  
-    }  
-    .shaka-spinner-container,  
-    .shaka-spinner,  
-    .shaka-spinner-svg {  
-      display: none !important;  
-      visibility: hidden !important;  
-      opacity: 0 !important;  
-    }  
-  </style>  
-</head>  
-
- 
-  
-  <body>  
-  <div class="shaka-video-container" data-shaka-player>  
-    <video autoplay playsinline preload="metadata" poster="https://w0.peakpx.com/wallpaper/183/933/HD-wallpaper-fifa-world-cup-26-u-sports-soccer-mexico-canada-football-fifa-world-cup-world-cup-2026-we-are-26-sport-event-international-competition-global-event-tournament.jpg"></video>  
-  </div>  
-  
-  <script>  
-    document.addEventListener('DOMContentLoaded', async () => {  
-      shaka.polyfill.installAll();  
-  
-      if (!shaka.Player.isBrowserSupported()) {  
-        console.error('Browser not supported');  
-        return;  
-      }  
-  
-      const video = document.querySelector('video');  
-      const player = new shaka.Player();  
-      await player.attach(video);  
-  
-      const container = document.querySelector('.shaka-video-container');  
-      const ui = new shaka.ui.Overlay(player, container, video);  
-  
-      ui.configure({  
-        controlPanelElements: [  
-          'play_pause', 'time_and_duration', 'mute', 'volume',  
-          'spacer', 'language', 'captions', 'picture_in_picture',  
-          'quality', 'fullscreen'  
-        ],  
-        volumeBarColors: {  
-  base: 'rgba(0, 136, 255, 0.3)',  
-  level: 'rgb(0, 136, 255)'  
-},  
-seekBarColors: {
-  base: 'rgba(90, 0, 0, 0.3)',
-  buffered: 'rgba(120, 0, 0, 0.6)',
-  played: 'rgb(170, 0, 0)'
+/* ===== FULL VIEWPORT STAGE ===== */
+.stage{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  max-width:100vw;
+  max-height:100dvh;
+  background:#000;
+  overflow:hidden;
+  margin:0;
 }
-      });  
-  
-   
-      let drmConfig = {  
-        clearKeys: {  
-          "12ed56d780abcfebcd23aa27e4ac5014":
- "6784567890abcfebcd23aa27e4ac2813"  
-        }  
-      };  
-  
-      let streamUrl = "https://wbd.skandha.tv/EuroSport/EuroSport.isml/.mpd";  
-  
-      player.configure({  
-        drm: drmConfig,  
-        streaming: {  
-          lowLatencyMode: true,  
-          bufferingGoal: 15,  
-          rebufferingGoal: 2,  
-          bufferBehind: 15,  
-          retryParameters: {  
-            timeout: 10000,  
-            maxAttempts: 5,  
-            baseDelay: 300,  
-            backoffFactor: 1.2  
-          },  
-          segmentRequestTimeout: 8000,  
-          segmentPrefetchLimit: 2,  
-          useNativeHlsOnSafari: true  
-        },  
-        manifest: {  
-          retryParameters: {  
-            timeout: 8000,  
-            maxAttempts: 3  
-          }  
-        }  
-      });  
-  
-      player.addEventListener('error', (event) => {  
-        console.error('Shaka Player Error:', event.detail);  
-      });  
-  
-      try {  
-        await player.load(streamUrl);  
-        console.log("Stream loaded successfully");  
-      } catch (error) {  
-        console.error('Load error:', error);  
-      }  
-    });  
-  </script>  
-  </body>  
-<script>(function(s){s.dataset.zone='11514537',s.src='https://llvpn.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+#video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+
+/* ===== LIVE TAG ===== */
+.stage-tag{
+  position:absolute;top:10px;left:10px;z-index:10;
+  display:flex;align-items:center;gap:5px;
+  background:var(--red);color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.5px;
+  padding:4px 8px;border-radius:6px;
+  box-shadow:0 5px 15px rgba(0,0,0,.25);
+}
+.stage-tag .dot{width:5px;height:5px;background:#fff;border-radius:50%;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.3}}
+
+/* ===== CUSTOM CONTROLS ===== */
+.custom-controls{
+  position:absolute;left:0;right:0;bottom:0;z-index:8;
+  padding:44px 10px 9px;
+  background:linear-gradient(to top,rgba(0,0,0,.82),transparent);
+  display:flex;align-items:center;gap:5px;
+  opacity:0;transform:translateY(4px);
+  transition:opacity .2s,transform .2s;
+}
+.stage:hover .custom-controls,
+.stage.controls-visible .custom-controls,
+.custom-controls:focus-within{opacity:1;transform:translateY(0)}
+
+.control-btn{
+  width:36px;height:36px;border:0;border-radius:50%;
+  background:rgba(255,255,255,.09);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .18s,transform .18s;flex:0 0 auto;
+}
+.control-btn:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
+.control-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.control-spacer{flex:1}
+.live-control{color:#fff;font-size:10px;font-weight:700;letter-spacing:.4px;padding:5px 8px;border-radius:6px;background:rgba(239,68,68,.9)}
+.volume-wrap{display:flex;align-items:center;gap:5px}
+.volume{width:68px;accent-color:var(--accent2);cursor:pointer}
+.custom-controls input[type="range"]{height:3px}
+.fullscreen-icon .exit{display:none}
+.stage.is-fullscreen .fullscreen-icon .enter{display:none}
+.stage.is-fullscreen .fullscreen-icon .exit{display:block}
+
+/* ===== LOADER ===== */
+.player-loader{
+  position:absolute;inset:0;z-index:12;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.55);gap:12px;
+  transition:opacity .4s;color:#cfcbdb;font-size:12px;
+}
+.player-loader.hidden{opacity:0;pointer-events:none}
+.spinner{width:36px;height:36px;border:3px solid rgba(255,255,255,.15);border-top-color:var(--accent2);border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== CENTER PLAY ===== */
+.center-play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.92);
+  z-index:7;width:58px;height:58px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(20,18,28,.72);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s,background .2s;
+  backdrop-filter:blur(8px);
+}
+.stage.paused .center-play,.stage.ready .center-play{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.center-play:hover{background:var(--accent)}
+.center-play svg{width:24px;height:24px;fill:currentColor;margin-left:3px}
+
+/* ===== ERROR ===== */
+.error-box{text-align:center;padding:20px;max-width:320px;color:#fff}
+.error-box b{display:block;font-size:17px;margin-bottom:6px}
+.error-box small{display:block;color:#bbb4c8;font-size:12px;line-height:1.5;word-break:break-word}
+.error-box button{
+  margin-top:16px;border:0;border-radius:10px;padding:9px 18px;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));font-weight:700;cursor:pointer;
+  font-family:'Poppins',sans-serif;
+}
+
+/* ===== FULLSCREEN ===== */
+.stage:fullscreen{border-radius:0;width:100vw;height:100vh}
+.stage:-webkit-full-screen{border-radius:0;width:100vw;height:100vh}
+.stage:fullscreen #video,.stage:-webkit-full-screen #video{width:100%;height:100%}
+
+@media (max-width:520px){.volume{display:none}.custom-controls{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+
+<div class="stage ready" id="playerContainer">
+  <video id="video" autoplay playsinline preload="auto"></video>
+
+  <div class="stage-tag"><span class="dot"></span> LIVE</div>
+
+  <button class="center-play" id="centerPlay" aria-label="Play">
+    <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"></path></svg>
+  </button>
+
+  <div class="player-loader" id="loading">
+    <div class="spinner"></div>
+    <span>Loading stream…</span>
+  </div>
+
+  <div class="custom-controls" id="customControls">
+    <button class="control-btn" id="playBtn" aria-label="Play/Pause">
+      <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"></path></svg>
+      <svg id="pauseIcon" viewBox="0 0 24 24" style="display:none"><path d="M8 5v14M16 5v14"></path></svg>
+    </button>
+
+    <div class="volume-wrap">
+      <button class="control-btn" id="muteBtn" aria-label="Mute">
+        <svg id="volumeIcon" viewBox="0 0 24 24">
+          <path d="M4 9v6h4l5 4V5L8 9z"></path>
+          <path d="M17 9.5a4 4 0 0 1 0 5"></path>
+        </svg>
+      </button>
+      <input class="volume" id="volumeSlider" type="range" min="0" max="1" step=".05" value="1">
+    </div>
+
+    <span class="live-control">LIVE</span>
+    <span class="control-spacer"></span>
+
+    <button class="control-btn fullscreen-icon" id="fullscreenBtn" aria-label="Fullscreen">
+      <svg class="enter" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M21 16v5h-5"></path></svg>
+      <svg class="exit" viewBox="0 0 24 24"><path d="M9 3v6H3M15 3v6h6M9 21v-6H3M21 15h-6v6"></path></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   🔴 HARDCODED M3U8 — CHANGE THIS LINE ONLY
+   ========================================================= */
+const STREAM_URL = 'https://in-mc-vod.fancode.com/mumbai/4251320_english_hls_9e95a5483080687_1ta-di_h264/index.m3u8';
+
+/* =========================================================
+   CONFIG — audio ON by default, autoplay ON
+   ========================================================= */
+const AUTOPLAY = true;
+const MUTED    = false;   // <-- audio plays directly
+const PROXIES  = ['', '', ''];
+
+let vodSafetyMs  = 8000;
+let vodExtendOff = false;
+let vod404Count  = 0;
+
+/* =========================================================
+   ELEMENTS
+   ========================================================= */
+const video     = document.getElementById('video');
+const loadingEl = document.getElementById('loading');
+const stage     = document.getElementById('playerContainer');
+
+let hls       = null;
+let streamGen = 0;
+let lastUrl   = '';
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+function setLoaderVisible(v){ loadingEl.classList.toggle('hidden',!v); }
+function esc(v){ return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])) }
+
+function fail(msg){
+  try{if(hls){hls.destroy();hls=null}}catch(_){}
+  loadingEl.classList.remove('hidden');
+  loadingEl.innerHTML = `
+    <div class="error-box">
+      <b>Unable to load stream</b>
+      <small>${esc(msg)}</small>
+      <button id="retryBtn">Retry</button>
+    </div>`;
+  const rb = document.getElementById('retryBtn');
+  if(rb) rb.addEventListener('click',()=>{
+    loadingEl.innerHTML = `<div class="spinner"></div><span>Loading stream…</span>`;
+    initPlayer();
+  });
+}
+
+function cleanUrl(u){
+  let url = String(u||'').trim().split('|')[0].trim().replace(/[,\s]+$/,'');
+  for(let i=0;i<2 && url && !/^https?:\/\//i.test(url);i++){ try{url=decodeURIComponent(url)}catch(e){break} }
+  return url;
+}
+function isHttpUrl(u){ try{const p=new URL(u);return p.protocol==='http:'||p.protocol==='https:'}catch(e){return false} }
+function unwrapProxy(u){
+  let cur = cleanUrl(u), g = 0;
+  while(g++<4 && cur){
+    const m = cur.match(/https?:\/\/[^/]+(?:\/api)?(?:\/public)?\/(?:proxy|px)(?:\/[^?]*)?\?(?:u|url)=(.+)$/i);
+    if(!m) break;
+    try{cur=cleanUrl(decodeURIComponent(m[1]))}catch(e){cur=cleanUrl(m[1])}
+  }
+  return cur;
+}
+function buildCandidates(raw){
+  const origin = unwrapProxy(raw);
+  const list   = [origin];
+  PROXIES.forEach(p=>{ if(p) list.push(p+encodeURIComponent(origin)) });
+  return list;
+}
+const DIRECT_FILE_RE = /\.(mp4|m4v|webm|ogv|ogg|mov|mkv)(\?|#|$)/i;
+function isHlsUrl(u){
+  if(/\.m3u8(\?|#|$)/i.test(u)) return true;
+  if(DIRECT_FILE_RE.test(u)) return false;
+  return !!(window.Hls && Hls.isSupported());
+}
+
+/* =========================================================
+   ORIENTATION
+   ========================================================= */
+function lockLandscape(){
+  if(!screen.orientation || typeof screen.orientation.lock !== 'function') return;
+  const inFs = document.fullscreenElement || document.webkitFullscreenElement;
+  const attempt = () => { screen.orientation.lock('landscape').catch(()=>{}) };
+  if(inFs) attempt(); else setTimeout(attempt, 120);
+}
+function unlockOrientation(){ try{ if(screen.orientation?.unlock) screen.orientation.unlock() }catch(e){} }
+function onFsChange(){
+  const inFs = document.fullscreenElement || document.webkitFullscreenElement;
+  if(inFs) lockLandscape(); else unlockOrientation();
+}
+document.addEventListener('fullscreenchange', onFsChange);
+document.addEventListener('webkitfullscreenchange', onFsChange);
+
+/* =========================================================
+   STALE-PLAYLIST EXTENSION
+   ========================================================= */
+function extendStalePlaylist(text){
+  if(vodExtendOff || !text) return text;
+  if(text.indexOf('#EXTINF:') === -1) return text;
+  if(text.indexOf('#EXT-X-STREAM-INF') !== -1) return text;
+  if(text.indexOf('#EXT-X-ENDLIST') !== -1) return text;
+
+  const lines = text.split('\n');
+  const entries = [], headerLines = [];
+  let inHeader = true, curDur = '4.000', curPdt = '';
+
+  for(const raw of lines){
+    const l = raw.trim();
+    if(!l) continue;
+    if(l.indexOf('#EXTINF:')===0){
+      inHeader=false; const dm=l.match(/#EXTINF:([0-9.]+)/); if(dm) curDur=dm[1];
+    } else if(l.indexOf('#EXT-X-PROGRAM-DATE-TIME:')===0){
+      inHeader=false; curPdt = l.substring(25).trim();
+    } else if(l.charAt(0)==='#'){
+      if(inHeader && l.indexOf('#EXT-X-MEDIA-SEQUENCE:')!==0) headerLines.push(l);
+    } else {
+      inHeader=false; entries.push({dur:curDur, pdt:curPdt, uri:l}); curPdt='';
+    }
+  }
+  if(!entries.length) return text;
+  const last = entries[entries.length-1];
+  if(!last.pdt) return text;
+  const lastMs = Date.parse(last.pdt);
+  if(!lastMs || isNaN(lastMs)) return text;
+  const seg = last.uri.match(/^(.*-)(\d+)(\.ts.*)$/i);
+  if(!seg) return text;
+
+  const prefix=seg[1], lastSeq=parseInt(seg[2],10), suffix=seg[3];
+  const segDurMs = Math.max(1000, Math.round((parseFloat(last.dur)||4)*1000));
+  const elapsed  = Math.floor((Date.now()-lastMs-vodSafetyMs)/segDurMs);
+  if(elapsed<=0 || elapsed>10800) return text;
+
+  const windowSize=75;
+  const seqMatch = text.match(/#EXT-X-MEDIA-SEQUENCE:(\d+)/);
+  const baseSeq  = seqMatch ? parseInt(seqMatch[1],10) : 0;
+  const startOff = Math.max(1, elapsed-(windowSize-1));
+  const totalV   = entries.length+elapsed;
+  const newBase  = baseSeq + Math.max(0, totalV-windowSize);
+
+  const finals = [];
+  if(startOff===1){
+    const keep = Math.max(0, entries.length-(windowSize-elapsed));
+    for(let i=keep;i<entries.length;i++) finals.push(entries[i]);
+  }
+  for(let k=startOff;k<=elapsed;k++){
+    finals.push({ dur:last.dur, pdt:new Date(lastMs+k*segDurMs).toISOString(), uri:prefix+(lastSeq+k)+suffix });
+  }
+
+  const out = headerLines.slice();
+  out.push('#EXT-X-MEDIA-SEQUENCE:'+newBase);
+  for(const f of finals){
+    out.push('#EXTINF:'+f.dur+',');
+    if(f.pdt) out.push('#EXT-X-PROGRAM-DATE-TIME:'+f.pdt);
+    out.push(f.uri);
+  }
+  return out.join('\n')+'\n';
+}
+
+/* =========================================================
+   NO-CACHE LOADER
+   ========================================================= */
+function NoCacheLoader(){ this._aborted=false; }
+NoCacheLoader.prototype.destroy = function(){ this._aborted=true; };
+NoCacheLoader.prototype.abort   = function(){ this._aborted=true; };
+NoCacheLoader.prototype.load = function(ctx,cfg,cb){
+  const self = this, t0 = performance.now(), url = (ctx&&ctx.url)||'';
+  fetch(url,{cache:'no-store'})
+    .then(res=>{
+      if(self._aborted) return;
+      if(!res.ok){ cb.onError({code:res.status,text:'HTTP '+res.status},ctx,res,{}); return; }
+      return res.text().then(data=>{
+        if(self._aborted) return;
+        const final = extendStalePlaylist(data);
+        const now   = performance.now();
+        cb.onSuccess(
+          { url, data: final },
+          { aborted:false, loaded:final.length, total:final.length, retry:0, chunkCount:0, bwEstimate:0,
+            trequest:t0, tfirst:now, tload:now,
+            loading:{start:t0,first:now,end:now}, parsing:{start:0,end:0}, buffering:{start:0,end:0} },
+          ctx, res
+        );
+      });
+    })
+    .catch(e=>{ if(!self._aborted) cb.onError({code:0,text:(e&&e.message)||'Network error'},ctx,null,{}) });
+};
+
+/* =========================================================
+   HLS PLAYER — speed-tuned
+   ========================================================= */
+function startHls(rawUrl){
+  const gen = ++streamGen;
+  const candidates = buildCandidates(rawUrl);
+  let candidateIdx=0, netRetries=0, mediaRetries=0;
+
+  if(!window.Hls || !Hls.isSupported()){
+    if(video.canPlayType('application/vnd.apple.mpegurl')){
+      video.src = candidates[0]; video.load();
+      video.addEventListener('loadedmetadata', ()=>setLoaderVisible(false), {once:true});
+      video.play().catch(()=>{});
+      return;
+    }
+    fail('HLS playback is not supported in this browser.');
+    return;
+  }
+  if(hls){ try{hls.destroy()}catch(e){} hls=null; }
+
+  hls = new Hls({
+    /* ---- speed optimizations ---- */
+    enableWorker: true,
+    lowLatencyMode: false,
+    backBufferLength: 15,           // smaller back buffer = faster start
+    maxBufferLength: 15,            // buffer less before playing
+    maxMaxBufferLength: 30,
+    maxBufferSize: 30 * 1000 * 1000,
+    liveSyncDurationCount: 2,       // start closer to live edge
+    liveMaxLatencyDurationCount: 5,
+    startLevel: -1,                 // auto (fastest available)
+    testBandwidth: false,           // skip bandwidth probe → start sooner
+    startPosition: -1,              // jump straight to live edge
+    manifestLoadingTimeOut: 8000,
+    manifestLoadingMaxRetry: 2,
+    manifestLoadingRetryDelay: 500,
+    levelLoadingTimeOut: 8000,
+    levelLoadingMaxRetry: 2,
+    fragLoadingTimeOut: 15000,
+    fragLoadingMaxRetry: 3,
+    capLevelToPlayerSize: false,
+    /* ---- no-cache loader ---- */
+    pLoader: NoCacheLoader,
+    xhrSetup: xhr => { xhr.withCredentials = false; }
+  });
+
+  hls.on(Hls.Events.MANIFEST_PARSED, ()=>{
+    if(streamGen!==gen) return;
+    netRetries=0;
+    video.muted = MUTED;
+    video.volume = MUTED ? 0 : 1;
+    setLoaderVisible(false);
+    /* try to play immediately; if blocked, unmute on user gesture */
+    video.play().catch(()=>{
+      video.muted = true;
+      video.play().catch(()=>{});
+    });
+  });
+
+  hls.on(Hls.Events.FRAG_LOADED, ()=>{ if(streamGen!==gen) return; netRetries=0; setLoaderVisible(false); });
+
+  hls.on(Hls.Events.FRAG_LOAD_ERROR, (_,data)=>{
+    if(data && data.response && data.response.code===404){
+      vod404Count++;
+      vodSafetyMs = Math.min(60000, vodSafetyMs+8000);
+      if(vod404Count>=5) vodExtendOff=true;
+    }
+  });
+
+  hls.on(Hls.Events.ERROR, (_,data)=>{
+    if(streamGen!==gen || !data.fatal) return;
+    if(data.type === Hls.ErrorTypes.NETWORK_ERROR){
+      if(candidateIdx+1 < candidates.length){
+        candidateIdx++; netRetries=0;
+        try{ hls.loadSource(candidates[candidateIdx]); hls.startLoad(); }catch(e){ fail('Stream unavailable.'); }
+        return;
+      }
+      if(netRetries<1){ netRetries++; try{hls.startLoad()}catch(e){} return; }
+      fail('The stream could not be loaded. It may be offline, geo-blocked, or missing CORS headers.');
+      return;
+    }
+    if(data.type === Hls.ErrorTypes.MEDIA_ERROR){
+      if(mediaRetries<1){ mediaRetries++; hls.recoverMediaError(); return; }
+      if(mediaRetries<2){ mediaRetries++; hls.swapAudioCodec(); hls.recoverMediaError(); return; }
+      fail('This stream could not be decoded.');
+      return;
+    }
+    fail('Stream unavailable.');
+  });
+
+  hls.loadSource(candidates[0]);
+  hls.attachMedia(video);
+}
+
+/* =========================================================
+   MAIN LOAD
+   ========================================================= */
+function load(rawUrl){
+  const url = cleanUrl(rawUrl);
+  if(!isHttpUrl(url)){ fail('The stream URL is not a valid http(s) link.'); return; }
+  lastUrl = url;
+  vod404Count=0; vodExtendOff=false; vodSafetyMs=8000;
+  setLoaderVisible(true);
+  if(isHlsUrl(url)) startHls(url);
+  else {
+    video.src = url; video.load(); setLoaderVisible(false);
+    video.muted = MUTED; video.volume = MUTED ? 0 : 1;
+    video.play().catch(()=>{});
+  }
+}
+
+function initPlayer(){ load(STREAM_URL); }
+initPlayer();
+
+/* =========================================================
+   CUSTOM CONTROLS
+   ========================================================= */
+(function(){
+  const playBtn        = document.getElementById('playBtn');
+  const centerPlay     = document.getElementById('centerPlay');
+  const muteBtn        = document.getElementById('muteBtn');
+  const volumeSlider   = document.getElementById('volumeSlider');
+  const fullscreenBtn  = document.getElementById('fullscreenBtn');
+  const playIcon       = document.getElementById('playIcon');
+  const pauseIcon      = document.getElementById('pauseIcon');
+  const volumeIcon     = document.getElementById('volumeIcon');
+  const customControls = document.getElementById('customControls');
+
+  function setPlayState(){
+    const paused = video.paused;
+    playIcon.style.display = paused ? 'block' : 'none';
+    pauseIcon.style.display = paused ? 'none' : 'block';
+    stage.classList.toggle('paused', paused);
+    stage.classList.toggle('ready', paused);
+  }
+  function togglePlay(){ if(video.paused) video.play().catch(()=>{}); else video.pause(); }
+  playBtn.addEventListener('click', togglePlay);
+  centerPlay.addEventListener('click', togglePlay);
+  video.addEventListener('play', setPlayState);
+  video.addEventListener('pause', setPlayState);
+  video.addEventListener('playing', setPlayState);
+  video.addEventListener('loadeddata', setPlayState);
+
+  function updateVolumeState(){
+    const isMuted = video.muted || video.volume===0;
+    volumeIcon.innerHTML = isMuted
+      ? '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6m0-6l-5 6"/>'
+      : '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.5a4 4 0 0 1 0 5"/>';
+    muteBtn.setAttribute('aria-label', isMuted?'Unmute':'Mute');
+    volumeSlider.value = isMuted ? 0 : video.volume;
+  }
+  muteBtn.addEventListener('click', ()=>{
+    video.muted = !video.muted;
+    if(!video.muted && video.volume===0) video.volume=1;
+    updateVolumeState();
+  });
+  volumeSlider.addEventListener('input', function(){
+    const v = Number(this.value);
+    video.volume = v;
+    video.muted  = v===0;
+    updateVolumeState();
+  });
+  video.addEventListener('volumechange', updateVolumeState);
+  updateVolumeState();
+
+  function updateFullscreenState(){
+    const active = document.fullscreenElement===stage || document.webkitFullscreenElement===stage;
+    stage.classList.toggle('is-fullscreen', active);
+  }
+  async function goFullscreen(){
+    try{
+      if(document.fullscreenElement || document.webkitFullscreenElement){
+        if(document.exitFullscreen) await document.exitFullscreen();
+        else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+      } else if(stage.requestFullscreen){
+        await stage.requestFullscreen();
+      } else if(stage.webkitRequestFullscreen){
+        stage.webkitRequestFullscreen();
+      }
+    }catch(e){}
+    updateFullscreenState();
+  }
+  fullscreenBtn.addEventListener('click', goFullscreen);
+  document.addEventListener('fullscreenchange', updateFullscreenState);
+  document.addEventListener('webkitfullscreenchange', updateFullscreenState);
+
+  let hideTimer;
+  function revealControls(){
+    customControls.classList.remove('opacity-0','translate-y-1');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(()=>{
+      if(!video.paused) customControls.classList.add('opacity-0','translate-y-1');
+    }, 3000);
+  }
+  stage.addEventListener('touchstart', revealControls, {passive:true});
+  stage.addEventListener('mousemove', ()=>{
+    customControls.classList.remove('opacity-0','translate-y-1');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(()=>{
+      if(!video.paused) customControls.classList.add('opacity-0','translate-y-1');
+    }, 1800);
+  });
+  setPlayState();
+})();
+
+})();
+</script>
+</body>
 </html>
