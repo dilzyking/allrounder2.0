@@ -142,6 +142,45 @@ video {
 @-webkit-keyframes spin { to { -webkit-transform: rotate(360deg); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* ---- Unmute button, top-right corner ---- */
+.unmute-btn {
+  position: absolute;
+  z-index: 9;
+  top: 15px;
+  right: 15px;
+  top: calc(15px + env(safe-area-inset-top, 0px));
+  right: calc(15px + env(safe-area-inset-right, 0px));
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50%;
+  background: rgba(20,20,20,.8);
+  color: #fff;
+  cursor: pointer;
+  display: none;               /* shown only when muted */
+  align-items: center;
+  justify-content: center;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,.4);
+  transition: background .15s ease, transform .1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.unmute-btn.visible { display: flex; }
+.unmute-btn:hover,
+.unmute-btn:focus { background: rgba(59,130,246,.95); border-color: transparent; }
+.unmute-btn:active { transform: scale(.92); }
+
+.unmute-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+  display: block;
+}
+
 .overlay {
   position: fixed;
   top: 0;
@@ -175,35 +214,6 @@ video {
   word-break: break-word;
 }
 
-.overlay code {
-  background: #1d1d1d;
-  border: 1px solid #2e2e2e;
-  border-radius: 4px;
-  padding: 1px 5px;
-  color: #3b82f6;
-}
-
-.overlay form { display: flex; }
-
-.overlay input {
-  flex: 1;
-  min-width: 0;
-  margin-right: 8px;
-  padding: 11px 12px;
-  font-size: 16px;
-  color: #fff;
-  background: #111;
-  border: 1px solid #2e2e2e;
-  border-radius: 6px;
-  outline: none;
-  -webkit-appearance: none;
-  appearance: none;
-  -webkit-user-select: text;
-  user-select: text;
-}
-
-.overlay input:focus { border-color: #3b82f6; }
-
 .overlay button {
   min-height: 44px;
   padding: 0 18px;
@@ -232,6 +242,8 @@ video {
     --plyr-range-thumb-height: 16px;
   }
   .status { font-size: 14px; }
+  .unmute-btn { width: 52px; height: 52px; }
+  .unmute-btn svg { width: 28px; height: 28px; }
 }
 
 @media (min-width: 1900px) {
@@ -243,6 +255,8 @@ video {
     --plyr-range-thumb-height: 20px;
   }
   .status { font-size: 18px; padding: 10px 15px; }
+  .unmute-btn { width: 60px; height: 60px; }
+  .unmute-btn svg { width: 32px; height: 32px; }
 }
 </style>
 </head>
@@ -254,6 +268,13 @@ video {
   <div class="status" id="status">Connecting</div>
 
   <div class="loading" id="loading"><div class="spinner"></div></div>
+
+  <!-- Smart unmute button: only visible when video is muted -->
+  <button class="unmute-btn" id="unmute-btn" type="button" aria-label="Unmute">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+    </svg>
+  </button>
 
   <div class="overlay" id="overlay">
     <div class="overlay-box">
@@ -271,7 +292,6 @@ video {
 (function () {
   'use strict';
 
-  // Hardcoded M3U8 stream from the user
   const HARDCODED_STREAM = 'https://in-mc-vod.fancode.com/mumbai/4250656_english_hls_728aca479034161_1ta-di_h264/1080p.m3u8';
 
   function isOn(v) { return v === '1' || v === 'true'; }
@@ -284,8 +304,8 @@ video {
     } catch (e) { return null; }
   }
 
-  const AUTOPLAY       = isOn(getParam('autoplay')) || true; // force autoplay for direct play
-  const MUTED          = isOn(getParam('muted')) || true;    // force muted to allow autoplay
+  const AUTOPLAY = isOn(getParam('autoplay')) || true;
+  const MUTED    = isOn(getParam('muted')) || true;
 
   let vodSafetyMs  = 8000;
   let vodExtendOff = false;
@@ -298,6 +318,7 @@ video {
   const overlayMsg = document.getElementById('overlay-msg');
   const overlayTtl = document.getElementById('overlay-title');
   const retryBtn   = document.getElementById('retry-btn');
+  const unmuteBtn  = document.getElementById('unmute-btn');
 
   let video         = null;
   let hls           = null;
@@ -329,6 +350,28 @@ video {
     showOverlay('Playback failed', message, true);
   }
 
+  // ---- Unmute button visibility ----
+  function updateUnmuteButton() {
+    if (!video) { unmuteBtn.classList.remove('visible'); return; }
+    if (video.muted) unmuteBtn.classList.add('visible');
+    else unmuteBtn.classList.remove('visible');
+  }
+
+  function unmute() {
+    if (!video) return;
+    try { video.muted = false; video.removeAttribute('muted'); } catch (e) {}
+    try { if (player) player.muted = false; } catch (e) {}
+    try { video.volume = 1; } catch (e) {}
+    try { if (player) player.volume = 1; } catch (e) {}
+    updateUnmuteButton();
+  }
+
+  unmuteBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    unmute();
+  });
+
   function mountVideo() {
     stage.innerHTML = '';
     const v = document.createElement('video');
@@ -341,6 +384,10 @@ video {
     if (MUTED) { v.muted = true; v.setAttribute('muted', ''); }
     stage.appendChild(v);
     video = v;
+
+    // Keep the unmute button in sync with mute state at all times
+    v.addEventListener('volumechange', updateUnmuteButton);
+    updateUnmuteButton();
   }
 
   function cleanUrl(u) {
@@ -364,9 +411,7 @@ video {
   }
 
   function buildCandidates(raw) {
-    const origin = unwrapProxy(raw);
-    // No proxies — only the original URL
-    return [origin];
+    return [unwrapProxy(raw)];
   }
 
   const DIRECT_FILE_RE = /\.(mp4|m4v|webm|ogv|ogg|mov|mkv)(\?|#|$)/i;
@@ -388,14 +433,12 @@ video {
 
   function lockLandscape() {
     if (!screen.orientation || typeof screen.orientation.lock !== 'function') return;
-
     const attempt = function () {
       try {
         const r = screen.orientation.lock('landscape');
         if (r && typeof r.catch === 'function') r.catch(function () {});
       } catch (e) {}
     };
-
     if (isFullscreen()) attempt(); else setTimeout(attempt, 120);
   }
 
@@ -442,14 +485,11 @@ video {
         inHeader = false;
         const dm = l.match(/#EXTINF:([0-9.]+)/);
         if (dm) curDur = dm[1];
-
       } else if (l.indexOf('#EXT-X-PROGRAM-DATE-TIME:') === 0) {
         inHeader = false;
         curPdt = l.substring(25).trim();
-
       } else if (l.charAt(0) === '#') {
         if (inHeader && l.indexOf('#EXT-X-MEDIA-SEQUENCE:') !== 0) headerLines.push(l);
-
       } else {
         inHeader = false;
         entries.push({ dur: curDur, pdt: curPdt, uri: l });
@@ -526,18 +566,14 @@ video {
     fetch(url, { cache: 'no-store' })
       .then(function (res) {
         if (self._aborted) return;
-
         if (!res.ok) {
           cb.onError({ code: res.status, text: 'HTTP ' + res.status }, ctx, res, {});
           return;
         }
-
         return res.text().then(function (data) {
           if (self._aborted) return;
-
           const final = extendStalePlaylist(data);
           const now = performance.now();
-
           cb.onSuccess(
             { url: res.url || url, data: final },
             {
@@ -649,6 +685,9 @@ video {
 
     player.on('enterfullscreen', function () { lockLandscape(); });
     player.on('exitfullscreen',  function () { unlockOrientation(); });
+
+    // Keep unmute button in sync when Plyr toggles mute
+    player.on('volumechange', updateUnmuteButton);
   }
 
   function safePlay() {
@@ -661,7 +700,6 @@ video {
 
   function tryAutoplay() {
     if (!AUTOPLAY || !player) return;
-
     const p = player.play();
     if (p && typeof p.catch === 'function') {
       p.catch(function () { setStatus('Tap play to start'); });
@@ -676,6 +714,7 @@ video {
     hideOverlay();
     setStatus('Ready');
     tryAutoplay();
+    updateUnmuteButton();
   }
 
   function fallbackNative(url) {
@@ -732,7 +771,6 @@ video {
 
     hls.on(Hls.Events.MANIFEST_PARSED, function () {
       if (streamGen !== gen) return;
-
       netRetries = 0;
       hideOverlay();
       hideLoading();
@@ -750,6 +788,7 @@ video {
       }
 
       tryAutoplay();
+      updateUnmuteButton();
     });
 
     hls.on(Hls.Events.FRAG_LOADED, function () {
@@ -776,7 +815,6 @@ video {
       if (streamGen !== gen || !data.fatal) return;
 
       if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-
         if (candidateIdx + 1 < candidates.length) {
           candidateIdx++;
           netRetries = 0;
@@ -909,12 +947,10 @@ video {
   (function boot() {
     mountVideo();
 
-    // Use the hardcoded stream directly
     const streamUrl = HARDCODED_STREAM;
     setStatus('Connecting to stream');
     load(streamUrl);
 
-    // Hide loading after timeout if overlay is not visible
     setTimeout(function () {
       if (!overlay.classList.contains('visible')) hideLoading();
     }, 12000);
