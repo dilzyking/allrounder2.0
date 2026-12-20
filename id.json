@@ -62,7 +62,7 @@
       "id": "eng-2",
       "name": "Star Sports Hindi",
       "type": "iframe",
-      "iframeSrc": "https://allrounder3-0.pages.dev/sports/player?id=e1hd",
+      "iframeSrc": "https://allrounder3-0.pages.dev/sports/player?id=ten-1",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=hindi",
       "get": "https://hit-counter-theta.vercel.app/api/get?key=hindi"
     },
