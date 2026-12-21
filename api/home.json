@@ -1,27 +1,6 @@
 {
   "slides": [
-    {
-      "label": "LIVE",
-      "series": "ILT20, 2026",
-      "home": "Knight",
-      "away": "Gulf",
-      "status": "Its ILT Time • Watch Free",
-      "url": "live/ilt",
-      "portrait": "https://images.fancode.com/skillup-uploads/cms-media/Final_app.jpg",
-      "landscape": "https://images.fancode.com/skillup-uploads/cms-media/Final_webtvbg.jpg",
-      "alt": "Capital vs Abu Dhabi, ILT20 2026"
-    },
-    {
-      "label": "LIVE",
-      "series": "Big Bash League, 2026",
-      "home": "Hurricanes",
-      "away": "Scorchers",
-      "status": "Australian Summer • Watch Free",
-      "url": "live/bbl",
-      "portrait": "https://images.fancode.com/skillup-uploads/cms-media/4251273_53175_SCO_HUR_fc-app_1797426126766.jpg",
-      "landscape": "https://images.fancode.com/skillup-uploads/cms-media/4251273_53175_SCO_HUR_FC-WebTVBG_1797426126691.jpg",
-      "alt": "Hobart Hurricanes vs Brisbane Heat, Big Bash League 2026"
-    },
+
     {
       "label": "LIVE",
       "series": "Sri Lanka Tour Of India, 2026",
@@ -32,39 +11,6 @@
       "portrait": "https://images.fancode.com/skillup-uploads/cms-media/India-vs-Sri-Lanka--ODIs-Sporty-.jpg",
       "landscape": "https://www.fancode.com/skillup-uploads/cms-media/India-vs-Sri-Lanka--ODIs-webtvbg-.jpg",
       "alt": "India vs Sri Lanka ODI series 2026"
-    },
-    {
-      "label": "LIVE",
-      "series": "England Tour Of South Africa, 2026",
-      "home": "South Africa",
-      "away": "England",
-      "status": "African Safari Start• Watch Free",
-      "url": "live/sa-vs-eng",
-      "portrait": "https://images.fancode.com/skillup-uploads/cms-media/South-Africa-vs-England-Test-Series-Sporty.png",
-      "landscape": "https://images.fancode.com/skillup-uploads/cms-media/South-Africa-vs-England-Test-Series-TV-BG.png",
-      "alt": "South Africa vs England Test series 2026"
-    },
-    {
-      "label": "LIVE",
-      "series": "New Zealand Tour Of Australia, 2026",
-      "home": "Australia",
-      "away": "New Zealand",
-      "status": "Its Test Time • Watch Free",
-      "url": "live/aus-vs-nz",
-      "portrait": "https://imgh.in/host/nfj8gf",
-      "landscape": "https://image.discovery.indazn.com/jp/v3/jp/none/47n7cj0tfk36lwqw35sogmud5_image-hero_pRow_1796086992000_16x9/fill/none/top/none/100/1920/1080/webp/image?bra",
-      "alt": "Australia vs New Zealand Test series 2026"
-    },
-    {
-      "label": "LIVE",
-      "series": "India Tour Of South Africa, 2026",
-      "home": "India",
-      "away": "South Africa",
-      "status": "Its Final• Watch Free",
-      "url": "live/ind-vs-sa",
-      "portrait": "https://imgh.in/host/lw0f38",
-      "landscape": "https://img10.hotstar.com/image/upload/f_auto,q_90/sources/r1/cms/prod/5950/1796745955950-i",
-      "alt": "India vs South Africa final, 2026"
     }
   ]
 }
