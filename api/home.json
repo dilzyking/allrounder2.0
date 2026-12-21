@@ -11,6 +11,17 @@
       "portrait": "https://images.fancode.com/skillup-uploads/cms-media/India-vs-Sri-Lanka--ODIs-Sporty-.jpg",
       "landscape": "https://www.fancode.com/skillup-uploads/cms-media/India-vs-Sri-Lanka--ODIs-webtvbg-.jpg",
       "alt": "India vs Sri Lanka ODI series 2026"
-    }
+    },
+       {
+      "label": "LIVE",
+      "series": "Sri Lanka Tour Of India, 2026",
+      "home": "India",
+      "away": "Sri Lanka",
+      "status": "RO-KO Is Back • Watch Free",
+      "url": "live/ind-vs-srl",
+      "portrait": "https://images.fancode.com/skillup-uploads/cms-media/India-vs-Sri-Lanka--ODIs-Sporty-.jpg",
+      "landscape": "https://www.fancode.com/skillup-uploads/cms-media/India-vs-Sri-Lanka--ODIs-webtvbg-.jpg",
+      "alt": "India vs Sri Lanka ODI series 2026"
+       }
   ]
 }
