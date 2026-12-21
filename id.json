@@ -524,6 +524,30 @@
       "get": "https://hit-counter-theta.vercel.app/api/get?key=tnt-1"
     },
     {
+      "id": "tnt-2",
+      "name": "TNT Sports 2",
+      "type": "iframe",
+      "iframeSrc": "https://allrounder3-0.pages.dev/cricket/tnt-2",
+      "hit": "https://hit-counter-theta.vercel.app/api/hit?key=tnt-1",
+      "get": "https://hit-counter-theta.vercel.app/api/get?key=tnt-1"
+    },
+    {
+      "id": "tnt-3",
+      "name": "TNT Sports 1",
+      "type": "iframe",
+      "iframeSrc": "https://allrounder3-0.pages.dev/cricket/tnt-3",
+      "hit": "https://hit-counter-theta.vercel.app/api/hit?key=tnt-1",
+      "get": "https://hit-counter-theta.vercel.app/api/get?key=tnt-1"
+    },
+    {
+      "id": "tnt-4",
+      "name": "TNT Sports 1",
+      "type": "iframe",
+      "iframeSrc": "https://allrounder3-0.pages.dev/cricket/tnt-4",
+      "hit": "https://hit-counter-theta.vercel.app/api/hit?key=tnt-1",
+      "get": "https://hit-counter-theta.vercel.app/api/get?key=tnt-1"
+    },
+    {
       "id": "prime-nz",
       "name": "PRIME",
       "type": "iframe",
