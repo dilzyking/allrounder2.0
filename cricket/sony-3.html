@@ -31,15 +31,11 @@
   </style>
 </head>
 <body>
-
 <div id="player-container">
   <video id="video" autoplay muted playsinline preload="metadata"></video>
 </div>
-
 <div id="status"><span class="st-dot"></span><span id="statusText">Live</span></div>
-
 <script src="https://cdn.jsdelivr.net/npm/shaka-player@4.16.2/dist/shaka-player.ui.min.js"></script>
-
 <script>
 (function () {
   "use strict";
@@ -91,6 +87,43 @@
     });
     if (!channel) throw new Error("Channel " + id + " not found");
     return channel;
+  }
+
+  // 将 hex 字符串转为 base64url（Shaka ClearKey 要求）
+  function hexToBase64Url(hex) {
+    hex = hex.replace(/[^0-9a-fA-F]/g, "");
+    if (hex.length % 2 !== 0) hex = "0" + hex;
+    const bytes = new Uint8Array(hex.length / 2);
+    for (let i = 0; i < bytes.length; i++) {
+      bytes[i] = parseInt(hex.substr(i * 2, 2), 16);
+    }
+    let binary = "";
+    bytes.forEach(function (b) { binary += String.fromCharCode(b); });
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  // 修正：将 hex KID:KEY 转为 Shaka 可识别的 base64url 格式
+  function buildClearKeys(keyArray) {
+    const clearKeys = {};
+    if (!Array.isArray(keyArray)) return clearKeys;
+    keyArray.forEach(function (pair) {
+      if (!pair || typeof pair !== "string") return;
+      const idx = pair.indexOf(":");
+      if (idx === -1) return;
+      const kid = pair.slice(0, idx).trim();
+      const key = pair.slice(idx + 1).trim();
+      if (kid && key) {
+        // 如果已经是 base64url（含 - 或 _ 或长度非 32/64），直接使用
+        const isHexKid = /^[0-9a-fA-F]+$/.test(kid) && (kid.length === 32 || kid.length === 64);
+        const isHexKey = /^[0-9a-fA-F]+$/.test(key) && (key.length === 32 || key.length === 64);
+        if (isHexKid && isHexKey) {
+          clearKeys[hexToBase64Url(kid)] = hexToBase64Url(key);
+        } else {
+          clearKeys[kid] = key;
+        }
+      }
+    });
+    return clearKeys;
   }
 
   function injectFitButton(containerEl, videoEl) {
@@ -178,20 +211,6 @@
     return true;
   }
 
-  function buildClearKeys(keyArray) {
-    const clearKeys = {};
-    if (!Array.isArray(keyArray)) return clearKeys;
-    keyArray.forEach(function (pair) {
-      if (!pair || typeof pair !== "string") return;
-      const idx = pair.indexOf(":");
-      if (idx === -1) return;
-      const kid = pair.slice(0, idx).trim();
-      const key = pair.slice(idx + 1).trim();
-      if (kid && key) clearKeys[kid] = key;
-    });
-    return clearKeys;
-  }
-
   async function initPlayer() {
     shaka.polyfill.installAll();
     if (!shaka.Player.isBrowserSupported()) {
@@ -245,6 +264,9 @@
     const drmKeys = channel.key || channel.drmKeys || CONFIG.fallback.drmKeys;
     const clearKeys = buildClearKeys(drmKeys);
 
+    // 调试：输出转换后的 key 格式
+    console.log("ClearKeys configured:", Object.keys(clearKeys).length, "keys");
+
     player.configure({
       drm: { clearKeys: clearKeys },
       manifest: { defaultPresentationDelay: 5 },
@@ -278,6 +300,46 @@
       });
     }
 
+    // 3015 恢复逻辑：跳过损坏帧，避免无限重试
+    let recoveryAttempts = 0;
+    const MAX_RECOVERY_ATTEMPTS = 5;
+
+    player.addEventListener("error", function (ev) {
+      const err = ev.detail;
+      const code = err.code || 0;
+
+      // 3015 = MEDIA_SOURCE_OPERATION_THREW，通常是解码器拒绝帧
+      if (code === 3015 && recoveryAttempts < MAX_RECOVERY_ATTEMPTS) {
+        recoveryAttempts++;
+        const currentPos = video.currentTime || 0;
+        // 每次跳过更长的距离：1s, 2s, 4s, 8s, 16s
+        const skipSeconds = Math.pow(2, recoveryAttempts - 1);
+        const newPos = currentPos + skipSeconds;
+
+        setStatus("Recovering (skip " + skipSeconds + "s)…", "warn", 3000);
+        console.warn("3015 recovery attempt " + recoveryAttempts + ", jumping from " + currentPos + " to " + newPos);
+
+        // 延迟一下让 MediaSource 重置完成
+        setTimeout(function () {
+          try {
+            player.load(streamUrl, newPos).then(function () {
+              video.play().catch(function () {});
+            }).catch(function (loadErr) {
+              console.error("Recovery load failed:", loadErr);
+              if (recoveryAttempts >= MAX_RECOVERY_ATTEMPTS) {
+                setStatus("Stream error 3015 — recovery failed", "err", 0);
+              }
+            });
+          } catch (e) {
+            console.error("Recovery exception:", e);
+          }
+        }, 800);
+        return;
+      }
+
+      setStatus("Stream error: " + code, "err", 5000);
+    });
+
     try {
       setStatus("Loading…", "warn", 0);
       await player.load(streamUrl);
@@ -285,7 +347,7 @@
       video.play().catch(function () {});
     } catch (e) {
       console.error(e);
-      setStatus("Error loading stream", "err", 0);
+      setStatus("Error loading stream: " + (e.code || e.message || ""), "err", 0);
     }
 
     video.addEventListener("play", function () {
@@ -295,16 +357,11 @@
     function unmuteOnce() { video.muted = false; }
     container.addEventListener("pointerdown", unmuteOnce, { capture: true, once: true });
     container.addEventListener("click", unmuteOnce, { capture: true, once: true });
-
-    player.addEventListener("error", function (ev) {
-      const err = ev.detail;
-      setStatus("Stream error: " + (err.code || ""), "err", 5000);
-    });
   }
 
   document.addEventListener("DOMContentLoaded", initPlayer);
 })();
 </script>
 </body>
-   <script>(function(s){s.dataset.zone='11514537',s.src='https://llvpn.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script>(function(s){s.dataset.zone='11514537',s.src='https://llvpn.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </html>
