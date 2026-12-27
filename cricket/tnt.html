@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FIFA WORLD CUP 2026 – TNT SPORTS 1</title>
+  <title>FIFA WORLD CUP 2026 – TNT SPORTS 2</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.7.11/shaka-player.ui.min.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.7.11/controls.min.css" crossorigin="anonymous">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FMP9REY96D"></script>
@@ -24,7 +24,7 @@
 <body>
   <div class="shaka-video-container" data-shaka-player>
     <video autoplay playsinline preload="metadata"
-      poster="https://w0.peakpx.com/wallpaper/183/933/HD-wallpaper-fifa-world-cup-26-u-sports-soccer-mexico-canada-football-fifa-world-cup-world-cup-2026-we-are-26-sport-event-international-competition-global-event-tournament.jpg">
+      poster="https://tv.assets.pressassociation.io/3c34d90f-bedb-5e2c-a42f-ebb8ab31802d.jpg">
     </video>
   </div>
   <script>
@@ -43,10 +43,10 @@
       });
       const drmConfig = {
         clearKeys: {
-          "69a5aa835a061ce64a630d1046727e40": "d02feac8a999bd06bf4059bf33411749"
+          "f3df7843080ae743bf865dc5fdf64c68": "567c863bc12eb74788ea74888c042e1b"
         }
       };
-      const streamUrl = "https://stream-sprout-proxy.lovable.app/api/proxy?u=https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/rhf2dwosdt/out/v1/ee550d2a68d846c797e6ce4de2e8b76d/cenc.mpd";
+      const streamUrl = "https://stream-sprout-proxy.lovable.app/api/proxy?u=https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd";
       player.configure({
         drm: drmConfig,
         streaming: {
@@ -57,7 +57,7 @@
         manifest: { retryParameters: { timeout: 8000, maxAttempts: 3 } }
       });
       player.addEventListener('error', (event) => console.error('Shaka Player Error:', event.detail));
-      try { await player.load(streamUrl); console.log('TNT SPORTS 1 loaded'); }
+      try { await player.load(streamUrl); console.log('TNT SPORTS 2 loaded'); }
       catch (error) { console.error('Load error:', error); }
     });
   </script>
