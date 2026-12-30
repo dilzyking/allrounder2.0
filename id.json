@@ -4,7 +4,7 @@
       "id": "hindi",
       "name": "Star Sports Hindi",
       "type": "iframe",
-      "iframeSrc": "https://allrounder3-0.pages.dev/cricket/sony-3",
+      "iframeSrc": "https://allrounder2-0.pages.dev/cricket/sony-3",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=hindi",
       "get": "https://hit-counter-theta.vercel.app/api/get?key=hindi"
     },
@@ -13,7 +13,7 @@
       "id": "ramayana",
       "name": "Star Sports Hindi",
       "type": "iframe",
-      "iframeSrc": "https://allrounder3-0.pages.dev/mirzapur",
+      "iframeSrc": "https://allrounder2-0.pages.dev/mirzapur",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=hindi",
       "get": "https://hit-counter-theta.vercel.app/api/get?key=hindi"
     },
@@ -86,7 +86,7 @@
       "id": "hindi-2",
       "name": "Star Sports Hindi",
       "type": "iframe",
-      "iframeSrc": "https://allrounder3-0.pages.dev/sports/player?id=h1hd",
+      "iframeSrc": "https://allrounder2-0.pages.dev/sports/player?id=h1hd",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=hindi",
       "get": "https://hit-counter-theta.vercel.app/api/get?key=hindi"
     },
@@ -94,7 +94,7 @@
       "id": "eng-2",
       "name": "Star Sports Hindi",
       "type": "iframe",
-      "iframeSrc": "https://allrounder3-0.pages.dev/sports/player?id=ten-1",
+      "iframeSrc": "https://allrounder2-0.pages.dev/sports/player?id=ten-1",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=hindi",
       "get": "https://hit-counter-theta.vercel.app/api/get?key=hindi"
     },
@@ -102,7 +102,7 @@
       "id": "t-10",
       "name": "6ter",
       "type": "iframe",
-      "iframeSrc": "https://allrounder3-0.pages.dev/sports/player?id=e1hd",
+      "iframeSrc": "https://allrounder2-0.pages.dev/sports/player?id=e1hd",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=hindi",
       "get": "https://hit-counter-theta.vercel.app/api/get?key=hindi"
     },
@@ -503,7 +503,7 @@
       "id": "eng",
       "name": "Star Sports Select",
       "type": "iframe",
-      "iframeSrc": "https://allrounder3-0.pages.dev/eng",
+      "iframeSrc": "https://allrounder2-0.pages.dev/eng",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=eng",
       "get": "https://hit-counter-theta.vercel.app/api/get?key=eng"
     },
@@ -551,7 +551,7 @@
       "id": "tnt-1",
       "name": "TNT Sports 1",
       "type": "iframe",
-      "iframeSrc": "https://allrounder3-0.pages.dev/cricket/tnt-1",
+      "iframeSrc": "https://allrounder2-0.pages.dev/cricket/tnt-1",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=tnt-1",
       "get": "https://hit-counter-theta.vercel.app/api/get?key=tnt-1"
     },
@@ -559,7 +559,7 @@
       "id": "tnt-2",
       "name": "TNT Sports 2",
       "type": "iframe",
-      "iframeSrc": "https://allrounder3-0.pages.dev/cricket/tnt-2",
+      "iframeSrc": "https://allrounder2-0.pages.dev/cricket/tnt-2",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=tnt-1",
       "get": "https://hit-counter-theta.vercel.app/api/get?key=tnt-1"
     },
@@ -567,7 +567,7 @@
       "id": "tnt-3",
       "name": "TNT Sports 1",
       "type": "iframe",
-      "iframeSrc": "https://allrounder3-0.pages.dev/cricket/tnt-3",
+      "iframeSrc": "https://allrounder2-0.pages.dev/cricket/tnt-3",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=tnt-1",
       "get": "https://hit-counter-theta.vercel.app/api/get?key=tnt-1"
     },
@@ -575,7 +575,7 @@
       "id": "tnt-4",
       "name": "TNT Sports 1",
       "type": "iframe",
-      "iframeSrc": "https://allrounder3-0.pages.dev/cricket/tnt-4",
+      "iframeSrc": "https://allrounder2-0.pages.dev/cricket/tnt-4",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=tnt-1",
       "get": "https://hit-counter-theta.vercel.app/api/get?key=tnt-1"
     },
@@ -623,7 +623,7 @@
       "id": "telugu",
       "name": "Star",
       "type": "iframe",
-      "iframeSrc": "https://allrounder3-0.pages.dev/cricket/telugu",
+      "iframeSrc": "https://allrounder2-0.pages.dev/cricket/telugu",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=SS",
       "get": "https://hit-counter-theta.vercel.app/api/get?key=SS"
     },
@@ -639,7 +639,7 @@
       "id": "tamil",
       "name": "tamil",
       "type": "iframe",
-      "iframeSrc": "https://allrounder3-0.pages.dev/cricket/tamil",
+      "iframeSrc": "https://allrounder2-0.pages.dev/cricket/tamil",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=SS",
       "get": "https://hit-counter-theta.vercel.app/api/get?key=SS"
     }
